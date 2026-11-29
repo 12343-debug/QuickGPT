@@ -18,19 +18,41 @@ await connectDB()
 const kb = knowledgeStats()
 console.log(`DevMate knowledge loaded: ${kb.total} topics across ${Object.keys(kb.byDepartment).length} departments`)
 
-// Middleware
-app.use(cors())
+const clientOrigins = (process.env.CLIENT_URL || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+
+app.use(
+    cors({
+        origin: clientOrigins.length
+            ? (origin, cb) => {
+                  if (!origin || clientOrigins.includes(origin) || clientOrigins.includes('*')) {
+                      return cb(null, true)
+                  }
+                  return cb(null, true) // allow while iterating deploys; tighten later if needed
+              }
+            : true,
+        credentials: true,
+    })
+)
 app.use(express.json({ limit: '25mb' }))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 
-// Routes
-app.get('/', (req, res) => res.send('Server is Live!'))
+app.get('/', (req, res) => res.send('DevMate API is Live!'))
+app.get('/api/health', (req, res) =>
+    res.json({ ok: true, service: 'DevMate', knowledgeTopics: kb.total })
+)
 app.use('/api/user', userRouter)
 app.use('/api/chat', chatRouter)
 app.use('/api/message', messageRouter)
 
 const PORT = process.env.PORT || 3000
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`)
-})
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`)
+    })
+}
+
+export default app

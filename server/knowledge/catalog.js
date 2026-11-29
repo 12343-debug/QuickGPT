@@ -1,5 +1,5 @@
 /**
- * DevMate multi-department knowledge catalog.
+ * Devmate multi-department knowledge catalog.
  * Used as RAG grounding — not model weight training.
  * Expand freely: { id, department, title, kind?, keywords[], content }
  */

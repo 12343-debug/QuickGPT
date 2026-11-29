@@ -1,5 +1,5 @@
 /**
- * Fast web search for QuickGPT.
+ * Fast web search for Devmate.
  * Priority: Serper (if SERPER_API_KEY) → DuckDuckGo Instant Answer + HTML (raced with timeout).
  */
 
@@ -65,7 +65,7 @@ const searchSerper = async (query) => {
 const searchDuckDuckGoInstant = async (query) => {
   const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'QuickGPT/1.0' },
+    headers: { 'User-Agent': 'Devmate/1.0' },
   })
   if (!res.ok) return []
   const data = await res.json()

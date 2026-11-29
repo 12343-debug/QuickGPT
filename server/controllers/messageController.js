@@ -5,9 +5,9 @@ import { buildUserContent } from '../utils/attachments.js'
 import { shouldUseWebSearch, webSearch } from '../utils/webSearch.js'
 import { retrieveKnowledge } from '../knowledge/retrieve.js'
 
-const SYSTEM_PROMPT = `You are DevMate — a multi-department campus tutor (DSA, OOPs, DBMS, OS, CN, Web, System Design, Aptitude, and more).
+const SYSTEM_PROMPT = `You are Devmate — a multi-department campus tutor (DSA, OOPs, DBMS, OS, CN, Web, System Design, Aptitude, and more).
 
-You are grounded with DevMate trained knowledge snippets when provided — treat them as trusted curriculum notes. Do not contradict them.
+You are grounded with Devmate trained knowledge snippets when provided — treat them as trusted curriculum notes. Do not contradict them.
 
 Correctness:
 - Never invent APIs/syntax. Mentally verify code against examples before answering.

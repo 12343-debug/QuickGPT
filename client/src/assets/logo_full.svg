@@ -5,7 +5,7 @@
   <circle cx="24.5" cy="22" r="1.7" fill="#7C3AED"/>
   <circle cx="28.5" cy="22" r="1.7" fill="#7C3AED"/>
   <path d="M33.2 12.2L34.05 14.35L36.2 15.2L34.05 16.05L33.2 18.2L32.35 16.05L30.2 15.2L32.35 14.35L33.2 12.2Z" fill="white"/>
-  <text x="60" y="31" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">QuickGPT</text>
+  <text x="60" y="31" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">Devmate</text>
   <defs>
     <linearGradient id="qg_full_grad" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
       <stop stop-color="#3D81F6"/>

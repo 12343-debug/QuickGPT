@@ -75,7 +75,7 @@ export const retrieveKnowledge = (query = '', { limit = 5, maxChars = 7000 } = {
     if (!blocks.length) return { context: '', matches: [] }
 
     const context = [
-        'DevMate trained knowledge (use as ground truth; do not contradict):',
+        'Devmate trained knowledge (use as ground truth; do not contradict):',
         ...blocks,
         'If the question is coding/DSA, still output Python + C++ + Java solutions as required.',
     ].join('\n\n')

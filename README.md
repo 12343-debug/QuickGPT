@@ -1,6 +1,6 @@
-# DevMate (QuickGPT)
+# Devmate
 
-**DevMate** is a full-stack MERN AI chat app for developers and students — ChatGPT-style UI with streaming answers, multi-language coding solutions, voice & file input, web search, and a multi-department campus knowledge base.
+**Devmate** is a full-stack MERN AI chat app for developers and students — ChatGPT-style UI with streaming answers, multi-language coding solutions, voice & file input, web search, and a multi-department campus knowledge base.
 
 > Repo: [github.com/12343-debug/QuickGPT](https://github.com/12343-debug/QuickGPT)
 
@@ -17,16 +17,16 @@
 ## Screenshots
 
 ### Home / composer
-![DevMate home chat](docs/screenshots/01-home-chat.png)
+![Devmate home chat](docs/screenshots/01-home-chat.png)
 
 ### Desktop layout with sidebar
-![DevMate sidebar desktop](docs/screenshots/02-sidebar-desktop.png)
+![Devmate sidebar desktop](docs/screenshots/02-sidebar-desktop.png)
 
 ### Dark mode
-![DevMate dark mode](docs/screenshots/04-dark-mode.png)
+![Devmate dark mode](docs/screenshots/04-dark-mode.png)
 
 ### Sample chat reply
-![DevMate chat reply](docs/screenshots/05-chat-reply.png)
+![Devmate chat reply](docs/screenshots/05-chat-reply.png)
 
 ---
 
@@ -47,7 +47,7 @@
 - **AI chat** with token streaming (fast first paint)
 - **Coding / DSA answers** in **Python + C++ + Java** (three languages every coding problem)
 - **Multi-department knowledge** grounding (64+ topics across 20+ departments)
-- **ChatGPT-like UI** — white message layout, Syne branding, teal DevMate theme
+- **ChatGPT-like UI** — white message layout, Syne branding, teal Devmate theme
 - **Sidebar** — New Chat, search, Recents, Pinned, resizable panel
 - **Dark / light mode**
 - **Voice input** (mic) and optional speech playback
@@ -164,7 +164,7 @@ App runs at `http://localhost:5173`.
 
 ## Knowledge departments
 
-On each prompt, DevMate retrieves matching notes from departments including:
+On each prompt, Devmate retrieves matching notes from departments including:
 
 DSA · OOPs · DBMS · OS · CN · System Design · Web · Python / Java / C++ / JavaScript · SE · Security · Cloud · AI/ML · Aptitude · Interview · Math · ECE / EEE / Mechanical / Civil · Career
 
@@ -174,4 +174,4 @@ DSA · OOPs · DBMS · OS · CN · System Design · Web · Python / Java / C++ /
 
 ## Author
 
-Built and customized as **DevMate** on top of the QuickGPT MERN starter — pushed to [12343-debug/QuickGPT](https://github.com/12343-debug/QuickGPT).
+Built as **Devmate** — pushed to [12343-debug/QuickGPT](https://github.com/12343-debug/QuickGPT).

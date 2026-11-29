@@ -159,7 +159,7 @@ const generateWithStableHorde = async (prompt) => {
         {
             headers: {
                 apikey: apiKey,
-                "Client-Agent": "QuickGPT:1.0:local",
+                "Client-Agent": "Devmate:1.0:local",
                 "Content-Type": "application/json",
             },
             timeout: 30000,

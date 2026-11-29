@@ -1,7 +1,7 @@
 import React from 'react'
 import { useAppContext } from '../context/AppContext'
 
-/** Matching DM mark — same weight / rounded style as the DevMate wordmark */
+/** Matching DM mark — same weight / rounded style as the Devmate wordmark */
 const BrandMark = ({ className = '' }) => (
   <svg className={className} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect width="40" height="40" rx="10" fill="url(#devMateGrad)" />
@@ -42,7 +42,7 @@ const BrandLogo = ({ className = '', showWordmark = true, onClick }) => {
           }`}
         >
           <span className="bg-gradient-to-r from-[#0D9488] to-[#0284C7] bg-clip-text text-transparent">Dev</span>
-          <span className={isDark ? 'text-white' : 'text-[#0B1220]'}>Mate</span>
+          <span className={isDark ? 'text-white' : 'text-[#0B1220]'}>mate</span>
         </span>
       )}
     </button>

@@ -40,7 +40,7 @@ const Login = () => {
               <BrandLogo showWordmark />
             </div>
             <p className="text-xl font-medium m-auto text-[#0B1220]">
-                <span className="text-teal-600">{state === "login" ? "Welcome back" : "Join DevMate"}</span>
+                <span className="text-teal-600">{state === "login" ? "Welcome back" : "Join Devmate"}</span>
             </p>
             {state === "register" && (
                 <div className="w-full">

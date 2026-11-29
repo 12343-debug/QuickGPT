@@ -33,7 +33,7 @@ let dbReady = null
 const ensureDb = async () => {
     if (!dbReady) {
         dbReady = connectDB().then(() => {
-            console.log(`DevMate knowledge loaded: ${kb.total} topics across ${Object.keys(kb.byDepartment).length} departments`)
+            console.log(`Devmate knowledge loaded: ${kb.total} topics across ${Object.keys(kb.byDepartment).length} departments`)
         })
     }
     return dbReady
@@ -48,9 +48,9 @@ app.use(async (req, res, next) => {
     }
 })
 
-app.get('/', (req, res) => res.send('DevMate API is Live!'))
+app.get('/', (req, res) => res.send('Devmate API is Live!'))
 app.get('/api/health', (req, res) =>
-    res.json({ ok: true, service: 'DevMate', knowledgeTopics: kb.total })
+    res.json({ ok: true, service: 'Devmate', knowledgeTopics: kb.total })
 )
 app.use('/api/user', userRouter)
 app.use('/api/chat', chatRouter)

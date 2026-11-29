@@ -29,7 +29,11 @@ app.use(
     })
 )
 app.use(express.json({ limit: '25mb' }))
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+const uploadsStaticDir =
+    process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+        ? path.join('/tmp', 'devmate-uploads')
+        : path.join(__dirname, 'uploads')
+app.use('/uploads', express.static(uploadsStaticDir))
 
 let dbReady = null
 const ensureDb = async () => {

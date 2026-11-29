@@ -6,10 +6,17 @@ import imagekit from "../configs/imageKit.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-const uploadsDir = path.join(__dirname, "..", "uploads")
+// Vercel/serverless FS is read-only except /tmp — never mkdir under /var/task
+const uploadsDir = process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join("/tmp", "devmate-uploads")
+    : path.join(__dirname, "..", "uploads")
 
-if (!fs.existsSync(uploadsDir)) {
-    fs.mkdirSync(uploadsDir, { recursive: true })
+try {
+    if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true })
+    }
+} catch {
+    // Local fallback path may be missing on cold start; ImageKit handles primary storage
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))

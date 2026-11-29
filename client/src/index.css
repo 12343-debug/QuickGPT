@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@100..900&family=Syne:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *)); 
+
+:root {
+  --ez-accent: #0D9488;
+  --ez-accent-2: #0284C7;
+  --ez-accent-soft: #CCFBF1;
+  --ez-ink: #0B1220;
+  --ez-surface-light: #F0FDFA;
+  --ez-surface-dark-from: #0B1220;
+  --ez-surface-dark-to: #061018;
+  --ez-border-dark: rgba(45, 212, 191, 0.22);
+  --ez-panel-dark: rgba(13, 148, 136, 0.12);
+}
+
+*{
+   font-family: "Outfit", sans-serif;
+}
+@theme {
+  --color-primary: #99F6E4;
+}
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* ChatGPT-matching sidebar list typography */
+.sidebar-nav {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sidebar-section-label {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: #676767;
+}
+
+.dark .sidebar-section-label {
+  color: #afafaf;
+}
+
+.sidebar-chat-title {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #0d0d0d;
+}
+
+.dark .sidebar-chat-title {
+  color: #ececec;
+}
+
+.sidebar-resizer {
+  touch-action: none;
+}
+
+.sidebar-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 10px;
+}
+
+/* ChatGPT-like assistant markdown typography */
+.chatgpt-md {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #0d0d0d;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+
+.dark .chatgpt-md {
+  color: #ececec;
+}
+
+.chatgpt-md > *:first-child {
+  margin-top: 0;
+}
+
+.chatgpt-md > *:last-child {
+  margin-bottom: 0;
+}
+
+.chatgpt-md p {
+  margin: 0.45em 0;
+}
+
+.chatgpt-md > p:first-child {
+  margin-top: 0;
+}
+
+.chatgpt-md h1,
+.chatgpt-md h2,
+.chatgpt-md h3,
+.chatgpt-md h4 {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.25em 0 0.5em;
+  color: inherit;
+}
+
+.chatgpt-md h1 { font-size: 1.5rem; }
+.chatgpt-md h2 { font-size: 1.3rem; }
+.chatgpt-md h3 { font-size: 1.15rem; }
+.chatgpt-md h4 { font-size: 1.05rem; }
+
+.chatgpt-md ul,
+.chatgpt-md ol {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+
+.chatgpt-md li {
+  margin: 0.35em 0;
+}
+
+.chatgpt-md li > p {
+  margin: 0.25em 0;
+}
+
+.chatgpt-md strong {
+  font-weight: 650;
+}
+
+.chatgpt-md a {
+  color: #0b57d0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .chatgpt-md a {
+  color: #7ea8ff;
+}
+
+.chatgpt-md blockquote {
+  margin: 0.9em 0;
+  padding: 0.15em 0 0.15em 0.9em;
+  border-left: 3px solid #d1d5db;
+  color: #4b5563;
+}
+
+.dark .chatgpt-md blockquote {
+  border-left-color: #6b7280;
+  color: #d1d5db;
+}
+
+.chatgpt-md hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.25em 0;
+}
+
+.dark .chatgpt-md hr {
+  border-top-color: #4b5563;
+}
+
+.chatgpt-md code.inline-code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.875em;
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  color: #db4c69;
+}
+
+.dark .chatgpt-md code.inline-code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f472b6;
+}
+
+.chatgpt-md .code-window {
+  margin: 1em 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2d2d2d;
+  background: #1e1e1e;
+  max-width: 100%;
+}
+
+.chatgpt-md .code-window-header,
+.chatgpt-md .code-tabs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem 0.35rem 0.55rem;
+  background: #252526;
+  border-bottom: 1px solid #333;
+}
+
+.chatgpt-md .code-window-lang {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cfcfcf;
+  padding: 0.35rem 0.5rem;
+}
+
+.chatgpt-md .code-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.copy-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.copy-btn.copied {
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.35);
+}
+
+.copy-btn-code {
+  flex-shrink: 0;
+}
+
+/* ChatGPT-exact turn layout */
+.chat-thread {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 0.5rem 1rem;
+}
+
+.chat-turn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-turn-user {
+  align-items: flex-end;
+  margin: 0.75rem 0 0.15rem;
+}
+
+.chat-turn-assistant {
+  align-items: flex-start;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.user-bubble {
+  max-width: 90%;
+  background: #e8f1ff;
+  color: #0b1f33;
+  border-radius: 22px;
+  padding: 0.75rem 1.05rem;
+}
+
+.user-bubble-dark {
+  background: #1e3a5f;
+  color: #e8f1ff;
+}
+
+.user-bubble-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.chat-turn-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  margin-top: 0.35rem;
+  min-height: 28px;
+}
+
+.chat-turn-actions-user {
+  justify-content: flex-end;
+}
+
+.chat-action-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #8e8e93;
+  cursor: pointer;
+  padding: 0;
+}
+
+.chat-action-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #3c3c43;
+}
+
+.dark .chat-action-btn {
+  color: #9aa0a6;
+}
+
+.dark .chat-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.chatgpt-composer {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 28px;
+  padding: 0.65rem 0.75rem 0.65rem 0.9rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.45rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .chatgpt-composer,
+.chatgpt-composer.dark {
+  background: #2f2f2f;
+  border-color: #444;
+  box-shadow: none;
+}
+
+.sidebar-resizer.resizing,
+.sidebar-resizer:hover {
+  background: rgba(13, 148, 136, 0.45);
+}
+
+.chatgpt-md .code-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chatgpt-md .code-tab:hover {
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.chatgpt-md .code-tab.active {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0D9488, #0284C7);
+}
+
+.chatgpt-md pre[class*="language-"] {
+  margin: 0 !important;
+  padding: 1em !important;
+  overflow-x: auto;
+  border-radius: 0 !important;
+  background: #1e1e1e !important;
+  max-width: 100%;
+}
+
+.chatgpt-md pre[class*="language-"] code {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+  font-size: 0.85rem !important;
+  line-height: 1.65 !important;
+  color: #d4d4d4;
+}
+
+/* Force VS Code Dark+ token colors so highlighting always shows */
+.chatgpt-md .token.comment,
+.chatgpt-md .token.prolog { color: #6a9955 !important; }
+.chatgpt-md .token.keyword { color: #569cd6 !important; }
+.chatgpt-md .token.keyword.module,
+.chatgpt-md .token.keyword.control-flow { color: #c586c0 !important; }
+.chatgpt-md .token.string,
+.chatgpt-md .token.char,
+.chatgpt-md .token.attr-name,
+.chatgpt-md .token.selector { color: #ce9178 !important; }
+.chatgpt-md .token.function { color: #dcdcaa !important; }
+.chatgpt-md .token.number,
+.chatgpt-md .token.boolean,
+.chatgpt-md .token.constant { color: #b5cea8 !important; }
+.chatgpt-md .token.class-name,
+.chatgpt-md .token.maybe-class-name { color: #4ec9b0 !important; }
+.chatgpt-md .token.operator,
+.chatgpt-md .token.punctuation { color: #d4d4d4 !important; }
+.chatgpt-md .token.builtin,
+.chatgpt-md .token.variable { color: #9cdcfe !important; }
+.chatgpt-md .token.property { color: #9cdcfe !important; }
+.chatgpt-md .token.regex { color: #d16969 !important; }
+.chatgpt-md .token.important,
+.chatgpt-md .token.tag { color: #569cd6 !important; }
+.chatgpt-md .token.decorator,
+.chatgpt-md .token.annotation { color: #dcdcaa !important; }
+.chatgpt-md .token.triple-quoted-string { color: #ce9178 !important; }
+
+.chatgpt-md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.95rem;
+}
+
+.chatgpt-md th,
+.chatgpt-md td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.dark .chatgpt-md th,
+.dark .chatgpt-md td {
+  border-color: #4b5563;
+}
+
+.loader div:nth-child(2){
+  animation-delay: 0.2s;
+}
+.loader div:nth-child(3){
+  animation-delay: 0.4s;
+}

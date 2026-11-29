@@ -1,0 +1,15 @@
+<svg width="220" height="48" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="14" fill="url(#qg_full_grad)"/>
+  <path d="M14 18.5C14 15.46 16.46 13 19.5 13H28.5C31.54 13 34 15.46 34 18.5V25.5C34 28.54 31.54 31 28.5 31H22.2L17.2 35.2C16.55 35.75 15.5 35.29 15.5 34.42V31C14.67 30.18 14 28.92 14 27.5V18.5Z" fill="white"/>
+  <circle cx="20.5" cy="22" r="1.7" fill="#7C3AED"/>
+  <circle cx="24.5" cy="22" r="1.7" fill="#7C3AED"/>
+  <circle cx="28.5" cy="22" r="1.7" fill="#7C3AED"/>
+  <path d="M33.2 12.2L34.05 14.35L36.2 15.2L34.05 16.05L33.2 18.2L32.35 16.05L30.2 15.2L32.35 14.35L33.2 12.2Z" fill="white"/>
+  <text x="60" y="31" fill="white" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.5">QuickGPT</text>
+  <defs>
+    <linearGradient id="qg_full_grad" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D81F6"/>
+      <stop offset="1" stop-color="#A456F7"/>
+    </linearGradient>
+  </defs>
+</svg>

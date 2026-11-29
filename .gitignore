@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit real keys
+.env
+**/.env
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Uploads & local artifacts
+server/uploads/
+*.log
+.DS_Store
+Thumbs.db
+
+# Build
+client/dist/
+*.local
+
+# Allow documentation screenshots
+!docs/
+!docs/screenshots/
+!docs/screenshots/**

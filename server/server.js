@@ -22,13 +22,12 @@ const clientOrigins = (process.env.CLIENT_URL || '')
 
 app.use(
     cors({
-        origin: (origin, callback) => callback(null, true),
+        origin: true,
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
         allowedHeaders: ['Content-Type', 'Authorization'],
     })
 )
-app.options('*', cors())
 app.use(express.json({ limit: '25mb' }))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 

@@ -162,11 +162,7 @@ DSA · OOPs · DBMS · OS · CN · System Design · Web · Python / Java / C++ /
 
 ---
 
-## License
 
-ISC — educational / portfolio use.
-
----
 
 ## Author
 

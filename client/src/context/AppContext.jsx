@@ -4,7 +4,9 @@ import axios from 'axios';
 import toast from "react-hot-toast";
 import { getErrorMessage } from "../utils/errorMessage";
 
-axios.defaults.baseURL = import.meta.env.VITE_SERVER_URL;
+// Production fallback keeps the live site working even if env is missing at build time
+axios.defaults.baseURL =
+  import.meta.env.VITE_SERVER_URL || 'https://server-psi-seven-f58bp2te5l.vercel.app';
 
 const AppContext = createContext()
 

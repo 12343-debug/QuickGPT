@@ -28,7 +28,12 @@ const Login = () => {
                 toast.error(data.message)
             }
         } catch (error) {
-            toast.error(getErrorMessage(error))
+            const msg = getErrorMessage(error)
+            toast.error(
+              /network error/i.test(msg)
+                ? 'Cannot reach Devmate server. Check your connection and try again.'
+                : msg
+            )
         } finally {
             setSubmitting(false)
         }

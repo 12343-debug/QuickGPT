@@ -1,5 +1,3 @@
-import { PDFParse } from 'pdf-parse'
-
 const MAX_EXTRACT = 60000
 
 export const parseDataUrl = (dataUrl = '') => {
@@ -8,9 +6,33 @@ export const parseDataUrl = (dataUrl = '') => {
   return { mime: match[1], buffer: Buffer.from(match[2], 'base64') }
 }
 
+const loadPdfParse = async () => {
+  // pdfjs expects browser geometry APIs; polyfill minimally for serverless
+  if (typeof globalThis.DOMMatrix === 'undefined') {
+    globalThis.DOMMatrix = class DOMMatrix {
+      constructor() {}
+    }
+  }
+  if (typeof globalThis.ImageData === 'undefined') {
+    globalThis.ImageData = class ImageData {
+      constructor(width = 0, height = 0) {
+        this.width = width
+        this.height = height
+        this.data = new Uint8ClampedArray(width * height * 4)
+      }
+    }
+  }
+  if (typeof globalThis.Path2D === 'undefined') {
+    globalThis.Path2D = class Path2D {}
+  }
+  const mod = await import('pdf-parse')
+  return mod.PDFParse
+}
+
 export const extractPdfText = async (dataUrl) => {
   const parsed = parseDataUrl(dataUrl)
   if (!parsed) throw new Error('Invalid PDF data')
+  const PDFParse = await loadPdfParse()
   const parser = new PDFParse({ data: parsed.buffer })
   try {
     const result = await parser.getText()

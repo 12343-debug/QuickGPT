@@ -4,6 +4,14 @@
 
 > Repo: [github.com/12343-debug/QuickGPT](https://github.com/12343-debug/QuickGPT)
 
+## Live demo
+
+| App | URL |
+| --- | --- |
+| **Frontend** | [https://quick-gpt-woad.vercel.app](https://quick-gpt-woad.vercel.app) |
+| **API** | [https://server-psi-seven-f58bp2te5l.vercel.app](https://server-psi-seven-f58bp2te5l.vercel.app) |
+| **API health** | [https://server-psi-seven-f58bp2te5l.vercel.app/api/health](https://server-psi-seven-f58bp2te5l.vercel.app/api/health) |
+
 ---
 
 ## Screenshots

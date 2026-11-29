@@ -27,7 +27,11 @@ const connectDB = async () => {
         await mongoose.connect(connectionUri);
     } catch (error) {
         console.error('Database connection failed:', error.message);
-        process.exit(1);
+        // Don't crash the whole process on serverless platforms (Vercel)
+        if (!process.env.VERCEL) {
+            process.exit(1);
+        }
+        throw error
     }
 };
 

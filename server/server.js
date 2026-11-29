@@ -13,10 +13,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const app = express()
-
-await connectDB()
 const kb = knowledgeStats()
-console.log(`DevMate knowledge loaded: ${kb.total} topics across ${Object.keys(kb.byDepartment).length} departments`)
 
 const clientOrigins = (process.env.CLIENT_URL || '')
     .split(',')
@@ -25,19 +22,31 @@ const clientOrigins = (process.env.CLIENT_URL || '')
 
 app.use(
     cors({
-        origin: clientOrigins.length
-            ? (origin, cb) => {
-                  if (!origin || clientOrigins.includes(origin) || clientOrigins.includes('*')) {
-                      return cb(null, true)
-                  }
-                  return cb(null, true) // allow while iterating deploys; tighten later if needed
-              }
-            : true,
+        origin: true,
         credentials: true,
     })
 )
 app.use(express.json({ limit: '25mb' }))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+
+let dbReady = null
+const ensureDb = async () => {
+    if (!dbReady) {
+        dbReady = connectDB().then(() => {
+            console.log(`DevMate knowledge loaded: ${kb.total} topics across ${Object.keys(kb.byDepartment).length} departments`)
+        })
+    }
+    return dbReady
+}
+
+app.use(async (req, res, next) => {
+    try {
+        await ensureDb()
+        next()
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message || 'Database unavailable' })
+    }
+})
 
 app.get('/', (req, res) => res.send('DevMate API is Live!'))
 app.get('/api/health', (req, res) =>
@@ -50,9 +59,16 @@ app.use('/api/message', messageRouter)
 const PORT = process.env.PORT || 3000
 
 if (!process.env.VERCEL) {
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`)
-    })
+    ensureDb()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server is running on port ${PORT}`)
+            })
+        })
+        .catch((err) => {
+            console.error(err)
+            process.exit(1)
+        })
 }
 
 export default app

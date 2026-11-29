@@ -22,3 +22,5 @@ client/dist/
 !docs/
 !docs/screenshots/
 !docs/screenshots/**
+.vercel
+.env*

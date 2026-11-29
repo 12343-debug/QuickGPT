@@ -6,7 +6,7 @@ import { getErrorMessage } from "../utils/errorMessage";
 
 // Production fallback keeps the live site working even if env is missing at build time
 axios.defaults.baseURL =
-  import.meta.env.VITE_SERVER_URL || 'https://server-psi-seven-f58bp2te5l.vercel.app';
+  import.meta.env.VITE_SERVER_URL || 'https://devmate-api.vercel.app';
 
 const AppContext = createContext()
 

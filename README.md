@@ -8,9 +8,9 @@
 
 | App | URL |
 | --- | --- |
-| **Frontend** | [https://quick-gpt-woad.vercel.app](https://quick-gpt-woad.vercel.app) |
-| **API** | [https://server-psi-seven-f58bp2te5l.vercel.app](https://server-psi-seven-f58bp2te5l.vercel.app) |
-| **API health** | [https://server-psi-seven-f58bp2te5l.vercel.app/api/health](https://server-psi-seven-f58bp2te5l.vercel.app/api/health) |
+| **Frontend** | [https://ezway-devmate.vercel.app](https://ezway-devmate.vercel.app) |
+| **API** | [https://devmate-api.vercel.app](https://devmate-api.vercel.app) |
+| **API health** | [https://devmate-api.vercel.app/api/health](https://devmate-api.vercel.app/api/health) |
 
 ---
 

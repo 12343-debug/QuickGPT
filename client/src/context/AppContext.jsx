@@ -32,14 +32,15 @@ export const AppContextProvider = ({ children }) => {
             if (data.success) {
                 setUser(data.user)
             } else {
-                toast.error(data.message)
+                // Stale/local tokens fail on production — clear quietly and show login
                 clearSession()
             }
         } catch (error) {
-            if (error.response?.status === 401) {
-                clearSession()
+            // Expired or wrong-secret JWT — don't spam the login screen
+            clearSession()
+            if (error.response?.status !== 401) {
+                toast.error(getErrorMessage(error))
             }
-            toast.error(getErrorMessage(error))
         } finally {
             setLoadingUser(false)
         }
